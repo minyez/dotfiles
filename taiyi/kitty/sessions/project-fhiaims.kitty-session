@@ -1,0 +1,20 @@
+# Tab 1
+new_tab code
+cd ~/software/FHIaims-latest-master-3
+launch
+
+# Tab 2
+new_tab data
+cd ~/work/aims-gw-optimization
+launch
+
+# Tab 3
+new_tab project
+cd ~/projects/aims-gw-benchmark
+launch
+
+# Tab 4
+new_tab bare-coul
+cd ~/Documents/minyez/Research/Projects/Postdoc-IOPCAS-XGR/Work/fhiaims_auxiliary_basis_coulomb_matrix
+
+focus_tab 0

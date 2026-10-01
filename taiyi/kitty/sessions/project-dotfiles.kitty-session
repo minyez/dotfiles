@@ -19,8 +19,18 @@ cd ~/.config/kitty
 launch
 
 # Tab 5
+new_tab all
+cd ~/Documents/minyez/Snippets/dotfiles
+launch
+
+# Tab 6
 new_tab blog
-cd ~/minyez.github.io
+cd ~/blogs/minyez.github.io_chirpy
+launch
+
+# Tab 7
+new_tab pubs
+cd ~/Documents/minyez/Database/publications
 launch
 
 focus_tab 0
