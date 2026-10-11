@@ -29,3 +29,7 @@ setenv       MPICH_FC           "gfortran-13"
 setenv       MPICC              "mpicc"
 setenv       MPICXX             "mpicxx"
 setenv       MPIFC              "mpifort"
+
+# Keep MPI traffic off VPN tunnel interfaces.
+setenv FI_SOCKETS_IFACE en0
+setenv FI_TCP_IFACE     en0
