@@ -32,30 +32,20 @@ function is_solaris {
   [[ ${OSTYPE} != "${OSTYPE##solaris}" ]]
 }
 
-# check the current shell
-# https://unix.stackexchange.com/questions/9501/how-to-test-what-shell-i-am-using-in-a-terminal
-function _get_current_shell {
-  ss="unknown"
-  if is_macos || is_bsd; then
-    ss="$(ps -p$$ -ocommand=)"
-  elif is_linux; then
-    ss="$(ps -p$$ -ocmd=)"
-  elif is_solaris; then
-    ss="$(ps -p$$ -ofname=)"
-  fi
-  echo "$ss"
-}
+# Cache system checks once per load (true/false shell builtins).
+is_macos && IS_MACOS=true || IS_MACOS=false
+is_linux && IS_LINUX=true || IS_LINUX=false
+is_bsd && IS_BSD=true || IS_BSD=false
+is_solaris && IS_SOLARIS=true || IS_SOLARIS=false
 
 # check if the current shell is zshell
 function is_zsh {
-  ss=$(_get_current_shell)
-  [[ $ss == "-zsh" ]]
+  [[ -n ${ZSH_VERSION:-} ]]
 }
 
 # check if the current shell is bash
 function is_bash {
-  ss=$(_get_current_shell)
-  [[ $ss == "-bash" ]]
+  [[ -n ${BASH_VERSION:-} ]]
 }
 
 # check if it is on an HPC system
@@ -95,9 +85,12 @@ function is_on_hpc {
   return 1
 }
 
+is_zsh && IS_ZSH=true || IS_ZSH=false
+is_on_hpc && IS_ON_HPC=true || IS_ON_HPC=false
+
 #=====================================================
 # # Alias to reload the alias
-# if is_macos; then
+# if "$IS_MACOS"; then
 #   # realpath is not available on macos, use grealpath from homebrew
 #   # alias myalias="source $(grealpath "${BASH_SOURCE[0]}")"
 #   alias myalias="source $(grealpath "$0")"
@@ -109,7 +102,7 @@ function is_on_hpc {
 # macOS specific
 
 # alias "g"-prefixed tools in homebrew coreutils, gawk
-if is_macos; then
+if "$IS_MACOS"; then
   alias realpath="grealpath"
   alias sed="gsed"
   alias awk="gawk"
@@ -128,7 +121,7 @@ fi
 
 #=====================================================
 # Linux specific
-if is_linux; then
+if "$IS_LINUX"; then
   alias open="xdg-open"
 fi
 
@@ -140,7 +133,7 @@ alias la="ls -ah"
 
 #=====================================================
 # vim
-if is_on_hpc; then
+if "$IS_ON_HPC"; then
   _vi="vi"
   _vim="vim"
 else
@@ -168,9 +161,9 @@ function vim4 {
 # directory surfing
 
 # quick navigation to higher-level directoires
-if is_on_hpc; then
+if "$IS_ON_HPC"; then
   # avoid overwrite zsh - (cd -)
-  if is_zsh; then
+  if "$IS_ZSH"; then
     alias -="cd ../"
   fi
   alias ..="cd ../"
@@ -191,7 +184,7 @@ alias 8-="cd ../../../../../../../../"
 alias 9-="cd ../../../../../../../../../"
 
 # personal directory related, only for local development
-if ! is_on_hpc; then
+if ! "$IS_ON_HPC"; then
   export M="$HOME/Documents/minyez"
   export MY="$M"
 
@@ -226,7 +219,7 @@ if [[ -n "$MYRM" ]] && [[ -d "$MYRM" ]]; then
 fi
 
 # proxy setups, only on local machines
-if ! is_on_hpc; then
+if ! "$IS_ON_HPC"; then
   function _set_proxy {
     _port=$1
     export https_proxy=http://127.0.0.1:$_port
@@ -308,7 +301,7 @@ alias gih="git rev-parse --short HEAD"
 alias gib="git branch --show-current"
 
 # add git alias in bash shell. In zshell, they are defined by the omz plugin
-if ! is_zsh; then
+if ! "$IS_ZSH"; then
   alias gst="git status"
   alias g=git
   alias ga='git add'
@@ -532,7 +525,7 @@ function _syncf {
 }
 
 # HPC related sync, only added to non-HPC case
-if ! is_on_hpc; then
+if ! "$IS_ON_HPC"; then
   # PKU-big-data server
   alias sync2bd="_sync2 phbd /gpfs/share/home/1501210186"
   alias syncfbd="_syncf phbd /gpfs/share/home/1501210186"
@@ -605,11 +598,17 @@ fi
 #=====================================================
 # slurm related
 
-if is_on_hpc; then
+if "$IS_ON_HPC"; then
   # enter working directory
   function ej() {
     wkd=$(sacct -j $1 -o WorkDir%1000 | awk 'FNR == 3 {print $1}')
     cd "$wkd"
+  }
+  function sdo() {
+    sbatch --dependency=afterok:"$1" "$2"
+  }
+  function sda() {
+    sbatch --dependency=afterany:"$1" "$2"
   }
   # query my jobs
   # --me is not available in slurm 19.05.08. For portability, use -u (--user)
@@ -690,7 +689,7 @@ fi
 
 #=====================================================
 # Scientific programs related
-if is_macos; then
+if "$IS_MACOS"; then
   alias vesta="/Applications/VESTA.app/Contents/MacOS/VESTA "
 fi
 
