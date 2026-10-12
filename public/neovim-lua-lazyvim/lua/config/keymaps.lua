@@ -80,6 +80,10 @@ keymap("v", "p", '"_dP', opts)
 keymap("x", "<A-j>", ":move '>+1<CR>gv-gv", opts)
 keymap("x", "<A-k>", ":move '<-2<CR>gv-gv", opts)
 
+-- Zotero Better BibTeX
+-- keymap("n", "<leader>Bb", ":ZoteroBib ", { noremap = true, silent = false })
+keymap("n", "<leader>sB", "<cmd>ZoteroSearch<CR>", opts)
+
 vim.cmd([[
   xmap ga <Plug>(EasyAlign)
   nmap ga <Plug>(EasyAlign)
