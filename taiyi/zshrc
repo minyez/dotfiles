@@ -95,7 +95,7 @@ zstyle ':completion:*:*:(cp|mv):*' file-patterns \
 	'*:all-files'
 # Ignore files with particular suffixes for vi/vim/nvim
 zstyle ':completion:*:*:(vi|vim|nvim|git):*' file-patterns \
-	'^*.(x|aux|nav|snm|dvi|bbl|mod|pyc|o|exe|fdb_latexmk|synctex.gz|blg|toc|fls|bcf|gif|png|jpg|jpeg|eps|dSYM):source-files' \
+	'^*.(x|aux|nav|snm|dvi|bbl|mod|pyc|o|exe|fdb_latexmk|synctex.gz|blg|toc|fls|bcf|gif|png|jpg|jpeg|eps|dSYM|svg):source-files' \
 	'*:all-files'
 # Ignore files with particular suffixes for open
 zstyle ':completion:*:*:(open|xdg-open):*' file-patterns \
@@ -104,7 +104,11 @@ zstyle ':completion:*:*:(open|xdg-open):*' file-patterns \
 
 # zplug to handle plugins
 export ZPLUG_HOME=/opt/homebrew/opt/zplug
+export ZPLUG_LOG_LOAD_SUCCESS=true
+export ZPLUG_LOG_LOAD_FAILURE=true
+
 if [[ -d "$ZPLUG_HOME" ]]; then
+  mkdir -p "$ZPLUG_HOME/log"
   source $ZPLUG_HOME/init.zsh
 
   # plugins provided by oh-my-zsh
@@ -171,8 +175,32 @@ if command -v direnv 1>/dev/null 2>&1; then
   eval "$(direnv hook zsh)"
 fi
 
-export PATH="$HOME/projects/mushroom/scripts:$HOME/scripts:$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
-export PYTHONPATH="$HOME/projects/mushroom:$HOME/scripts:$PYTHONPATH"
+# Make scripts available
+paths=(
+  "$HOME/.local/bin"
+  "$HOME/.cargo/bin"
+  "$HOME/scripts/general"
+  "$HOME/scripts/llm"
+  "$HOME/scripts/work"
+  "$HOME/projects/mushroom/scripts"
+  "$HOME/Documents/minyez/Database/crystal_structures/tool"
+)
+for dir in "${paths[@]}"
+do
+    PATH="$dir${PATH:+:$PATH}"
+done
+
+# Make personal Python packages available
+paths=(
+  "$HOME/projects/mushroom"
+)
+for dir in "${paths[@]}"
+do
+    PYTHONPATH="$dir${PYTHONPATH:+:$PYTHONPATH}"
+done
+
+export PATH PYTHONPATH
+unset paths dir
 
 source $HOMEBREW_PREFIX/opt/modules/init/zsh
 # [[ ! -f "$MYRM/scripts/check_inbox" ]] || "$MYRM/scripts/check_inbox"

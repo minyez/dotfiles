@@ -4,6 +4,7 @@
 	signingkey = E24AEEBE573C60EA
 [core]
 	editor = nvim
+	quotepath = false
 [init]
 	defaultBranch = master
 [merge]

@@ -30,10 +30,10 @@ prefer_gracecolors = ["Red", "Blue", "orange", "SkyBlue", "Goldenrod", "Green"]
 # numeric precision
 symprec = 1.0e-5
 
-try:
-    db_cell_path = os.path.join(os.environ["M"], "Database", "crystal_structures")
-except KeyError:
-    db_cell_path = None
+# try:
+#     db_cell_path = os.path.join(os.environ["M"], "Database", "crystal_structures")
+# except KeyError:
+#     db_cell_path = None
 
 # workflow platform header
 sbatch_headers = {

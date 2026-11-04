@@ -1,0 +1,27 @@
+#%Module1.0
+
+set root "/Users/minyez/software/WIEN2k_19.2-gcc13-mpich430"
+
+proc ModulesHelp { } {
+    puts stderr "WIEN2k from WIEN2k_19.2.tar, built with GCC 13.4.0 and MPICH 4.3.0."
+    puts stderr "Note: the archive's SRC/VERSION identifies itself as WIEN2k_19.1."
+    puts stderr "SCRATCH defaults to the current case directory (.)."
+}
+
+module-whatis "WIEN2k archive build (SRC/VERSION: 19.1), GCC 13.4.0, MPICH 4.3.0"
+
+conflict wien2k
+depends-on mpich/4.3.0-gcc-13.4.0
+
+setenv WIENROOT $root
+if {[info exists env(SCRATCH)] && $env(SCRATCH) ne ""} {
+    set scratch $env(SCRATCH)
+} else {
+    set scratch "."
+}
+pushenv SCRATCH $scratch
+
+# prepend-path adds each path to the front, so list them in reverse order.
+prepend-path PATH "$root/SRC_IRelast/script-elastic"
+prepend-path PATH "$root/SRC_structeditor/bin"
+prepend-path PATH "$root"

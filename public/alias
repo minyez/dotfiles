@@ -593,6 +593,10 @@ if ! "$IS_ON_HPC"; then
   # DF C2
   alias sync2df="_sync2 df /data/home/df_iopcas_minyez"
   alias syncfdf="_syncf df /data/home/df_iopcas_minyez"
+
+  # NSCC GZ XY
+  alias sync2xy="_sync2 gzxy "
+  alias syncfxy="_syncf gzxy "
 fi
 
 #=====================================================
