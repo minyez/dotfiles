@@ -233,6 +233,8 @@ if command -v micromamba 1>/dev/null 2>&1; then
   micromamba activate py3127
 fi
 
+eval "$(_MUSHROOM_COMPLETE=zsh_source mushroom)"
+
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/Users/minyez/.lmstudio/bin"
 
