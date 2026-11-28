@@ -57,6 +57,9 @@ function is_on_hpc {
   # IOP-CAS Huairou cluster
   if [[ $hsn == mgmt ]]; then
     return 0
+  # fisherd
+  elif [[ $hsn == "Fisherd-Server" ]]; then
+    return 0
   # MPCDF Talos
   elif [[ $hsn == talos01 ]]; then
     return 0
@@ -82,6 +85,9 @@ function is_on_hpc {
     return 0
   # NSCC GZ XY
   elif [[ $wai == "ac_iphy_menyez_1" ]]; then
+    return 0
+  # CAS XDB
+  elif [[ $wai == "zhangmy_xdb" ]]; then
     return 0
   fi
 

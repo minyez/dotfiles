@@ -1,5 +1,17 @@
 return {
 
+  {
+    "folke/noice.nvim",
+    opts = {
+      views = {
+        hover = {
+          border = { style = "rounded" },
+          win_options = { winhighlight = { FloatBorder = "DiagnosticInfo" } },
+        },
+      },
+    },
+  },
+
   -- side signs for git changes
   {
     "lewis6991/gitsigns.nvim",

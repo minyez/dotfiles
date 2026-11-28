@@ -6,7 +6,7 @@ Files included:
 
 - [x] Vim
 - [x] NeoVim (Lua based)
-- [x] Doom Emacs. Both lisp and org-mode [literate configuration](https://github.com/minyez/doom) (as a submodule).
+- [x] Doom Emacs (direct and submodule)
 - [x] Bash Shell
 - [x] Z shell
 - [x] git excludes and ignore
@@ -24,11 +24,12 @@ More functionalities
 
 Current machines:
 
-- `darwin` : MBP 15 (2016), Intel i7-6820HQ, AMD Radeon Pro 455, 16G + 512G, macOS Catalina 10.15.7
-- `amdfed` : DIY PC, AMD R5 5600X, AMD Radeon RX 6700XT, 32G, dual boot Windows 10
+- `darwin` : ~MBP 15 (2016), Intel i7-6820HQ, AMD Radeon Pro 455, 16G + 512G, macOS Catalina 10.15.7~ (deprecated)
+- `amdfed` : DIY PC, AMD R5 5600X, AMD Radeon RX 6700XT, 32G
   - ~500G SSD + 2T HDD, Fedora 34 Gnome (deprecated 2026-03-01)~
-  - 2T SSD, Fedora 43 KDE (dual boot Windows 10)
-- `iopcas` : Dell workstation, i9-11900, Radeon RX 640, 32G + (500G + 2T), Fedora 34 Gnome
+  - 2T SSD, Fedora 45 KDE
+  - 500G SSD, Windows 10
+- `iopcas` : ~Dell workstation, i9-11900, Radeon RX 640, 32G + (500G + 2T), Fedora 34 Gnome~ (scrapped)
 - `y9kfed` : Y9000P, i7-12700H, RTX 3060, 16G + 1T, Fedora 38 KDE (dual boot Windows 11, 500G)
 - `taiyi`  : MBP 14 (2023), M2 Max, 64G + 2T, macOS Sequoia
 
