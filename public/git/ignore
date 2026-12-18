@@ -287,3 +287,4 @@ mushroom.log
 **/.claude/settings.local.json
 **/.claude/launch.json
 **/.claude/worktrees
+/.worktrees/

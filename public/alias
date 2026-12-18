@@ -256,6 +256,9 @@ alias c="clear"
 alias af="cp"
 alias ca="cp -a"
 
+# Match worktree directories even when the source includes the project name.
+alias rsync='rsync --exclude=.worktrees/'
+
 #=====================================================
 # tar
 
@@ -500,7 +503,7 @@ function _sync2 {
   relap="$(realpath . --relative-to="$HOME/")"
   _info_opt="--human-readable"
   if [[ -n "$rsyncopts" ]]; then
-    sh -c "rsync --rsync-path='mkdir -p $2/$relap; rsync' $rsyncopts --exclude '*.{exe,o,pyc,mod}' --exclude '.DS_Store' --exclude __pycache__ --exclude '.pytest_cache' --exclude 'mushroom.log' --exclude '.mypy_cache' -vazru $(eval echo $_info_opt) '$HOME/$relap' $1:"$2/$(dirname "$relap")""
+    sh -c "rsync --exclude=.worktrees/ --rsync-path='mkdir -p $2/$relap; rsync' $rsyncopts --exclude '*.{exe,o,pyc,mod}' --exclude '.DS_Store' --exclude __pycache__ --exclude '.pytest_cache' --exclude 'mushroom.log' --exclude '.mypy_cache' -vazru $(eval echo $_info_opt) '$HOME/$relap' $1:"$2/$(dirname "$relap")""
     # rsync --rsync-path="mkdir -p ~/$relap; rsync" $rsyncopts -vazru $info_opt "$HOME/$relap" $1:"$2/$(dirname $relap)"
   elif [[ -n "$rsyncex" ]]; then
     rsync --rsync-path="mkdir -p $2/$relap; rsync" --exclude '*.{exe,o,pyc,mod}' --exclude '.DS_Store' --exclude __pycache__ --exclude '.pytest_cache' --exclude 'mushroom.log' --exclude '.mypy_cache' --exclude "$rsyncex" -vazru $(eval echo $_info_opt) "$HOME/$relap" $1:"$2/$(dirname $relap)"
@@ -519,13 +522,13 @@ function _syncf {
   _info_opt="--human-readable"
   _rsync_exclude="--exclude '.DS_Store' --exclude '*.o' --exclude __pycache__ --exclude '*.pyc' --exclude '*.mod' --exclude '.pytest_cache'"
   if [[ -n "$rsyncopts" ]]; then
-    sh -c "rsync --rsync-path='mkdir -p $2/$relap; rsync' $(eval echo $_rsync_exclude) $rsyncopts -vazru $(eval echo $_info_opt) $1:'$2/$relap' "$HOME/$(dirname "$relap")""
+    sh -c "rsync --exclude=.worktrees/ --rsync-path='mkdir -p $2/$relap; rsync' $(eval echo $_rsync_exclude) $rsyncopts -vazru $(eval echo $_info_opt) $1:'$2/$relap' "$HOME/$(dirname "$relap")""
     # rsync --rsync-path="mkdir -p ~/$relap; rsync" $rsyncopts -vazru $info_opt $1:"$2/$relap" "$HOME/$(dirname "$relap")"
   elif [[ -n "$rsyncex" ]]; then
-    echo "rsync --rsync-path=\"mkdir -p $2/$relap; rsync\" $_rsync_exclude --exclude \"$rsyncex\" -vazru $_info_opt $1:$2/$relap $HOME/$(dirname "$relap")"
+    echo "rsync --exclude=.worktrees/ --rsync-path=\"mkdir -p $2/$relap; rsync\" $_rsync_exclude --exclude \"$rsyncex\" -vazru $_info_opt $1:$2/$relap $HOME/$(dirname "$relap")"
     rsync --rsync-path="mkdir -p $2/$relap; rsync" $(eval echo $_rsync_exclude) --exclude "$rsyncex" -vazru $(eval echo $info_opt) $1:"$2/$relap" "$HOME/$(dirname "$relap")"
   else
-    echo "rsync --rsync-path=\"mkdir -p $2/$relap; rsync\" $_rsync_exclude -vazru $_info_opt $1:$2/$relap $HOME/$(dirname "$relap")"
+    echo "rsync --exclude=.worktrees/ --rsync-path=\"mkdir -p $2/$relap; rsync\" $_rsync_exclude -vazru $_info_opt $1:$2/$relap $HOME/$(dirname "$relap")"
     rsync --rsync-path="mkdir -p $2/$relap; rsync" $(eval echo $_rsync_exclude) -vazru $(eval echo $info_opt) $1:"$2/$relap" "$HOME/$(dirname "$relap")"
   fi
   unset _rsync_exclude
